@@ -13,7 +13,8 @@ import StudioMenu from "@/components/StudioMenu";
 import { useWishlist } from "@/hooks/useWishlist";
 import { AccountIconLink, AccountMenuLink } from "@/components/AccountLink";
 import { INSTAGRAM_URL, STUDIO_LINKS } from "@/content/data";
-import { CategoryNavigationProps } from "@/contracts/shared";
+import { CategoryNavigationProps, NoticeVariant } from "@/contracts/shared";
+import OrderPauseNotice from "@/components/OrderPauseNotice";
 import { getCategoryLabel } from "@/lib/helpers/category";
 import { cn } from "@/lib/utils";
 
@@ -71,6 +72,11 @@ export default function Navbar({ categories }: CategoryNavigationProps) {
 
   return (
     <header className="sticky top-0 z-50 bg-[var(--color-navbar)]">
+      {/* Bordowa belka o terminie realizacji zamówień (włącznik w
+          content/data.ts). Stoi W przyklejonym nagłówku, więc jest widoczna
+          także po przewinięciu, a rozwijane menu telefonu liczy jej wysokość
+          razem z nagłówkiem. Ma stałą wysokość, więc nie wpływa na zwijanie. */}
+      <OrderPauseNotice variant={NoticeVariant.Bar} />
 
       {/* Waluta, język i tryb ciemny nad logo, z prawej (decyzja Natalii
           2026-10-20) — żeby w pasku menu zostało więcej miejsca. Tylko od

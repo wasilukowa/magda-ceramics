@@ -138,6 +138,14 @@ export const STUDIO_ADDRESS_EN = "Ul. Pełczyńskiego 14A/198, 01-471 Warsaw, Po
 // bo mapa strony i podgląd linku muszą wskazywać na prawdziwą domenę.
 export const SITE_URL = "https://www.magdaceramics.com";
 
+// Bordowa informacja „Zamówienia będą realizowane od …" — belka na górze
+// każdej strony, ramka nad „Dodaj do koszyka" i nad „Zamawiam" w kasie
+// (Magda wyjeżdża, decyzja Natalii 2026-11-20). Sklep normalnie przyjmuje
+// zamówienia, informacja tylko uprzedza o terminie.
+// ‼️ NIE ZNIKNIE SAMA: po powrocie Magdy wpisać tu `false` i wdrożyć.
+// Treść (z datą) stoi w messages/*.json pod „orderPause".
+export const ORDER_PAUSE_NOTICE = true;
+
 // Strony, które mają trafić do mapy strony. Świadomie NIE MA tu kasy, konta,
 // logowania ani ulubionych — to strony do używania,
 // nie do znajdowania w wyszukiwarce. Trasy z segmentem dynamicznym (produkty,

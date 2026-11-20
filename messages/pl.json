@@ -141,6 +141,9 @@
     "outOfStock": "Sprzedane",
     "reserved": "Niedostępne"
   },
+  "orderPause": {
+    "notice": "Zamówienia będą realizowane od 27 listopada 2026"
+  },
   "contact": {
     "title": "Kontakt",
     "name": "Imię",

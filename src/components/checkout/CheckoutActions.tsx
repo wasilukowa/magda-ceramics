@@ -2,8 +2,9 @@
 
 import { ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { ButtonSize, ButtonVariant } from "@/contracts/shared";
+import { ButtonSize, ButtonVariant, NoticeVariant } from "@/contracts/shared";
 import { ButtonArrow, buttonClass } from "@/components/ui/button";
+import OrderPauseNotice from "@/components/OrderPauseNotice";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -20,6 +21,9 @@ type Props = {
   // Główny przycisk szerszy, a „Wstecz" węższe — dla dłuższego napisu
   // „Zamawiam z obowiązkiem zapłaty" (decyzja Natalii 2026-11-03).
   wide?: boolean;
+  // Bordowa informacja o terminie realizacji nad przyciskami — przy
+  // „Zamawiam z obowiązkiem zapłaty" (włącznik w content/data.ts).
+  orderPauseNotice?: boolean;
 };
 
 // Przyciski pod kolumną z krokami kasy: „Wstecz" i główna akcja kroku. Główna
@@ -33,12 +37,14 @@ export default function CheckoutActions({
   error,
   hint,
   wide = false,
+  orderPauseNotice = false,
 }: Props) {
   const t = useTranslations("checkout");
 
   return (
     <div className="mt-10 space-y-4">
       {error && <p className="text-sm text-[var(--color-error)]">{error}</p>}
+      {orderPauseNotice && <OrderPauseNotice variant={NoticeVariant.Inline} />}
       <div className={cn("grid gap-4", wide ? "grid-cols-[auto_1fr]" : "grid-cols-2")}>
         <button
           type="button"

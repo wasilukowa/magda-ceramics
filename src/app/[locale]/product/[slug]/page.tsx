@@ -5,6 +5,8 @@ import AddToCartButton from "@/components/AddToCartButton";
 import ProductGallery from "@/components/ProductGallery";
 import WishlistButton from "@/components/WishlistButton";
 import Price from "@/components/Price";
+import OrderPauseNotice from "@/components/OrderPauseNotice";
+import { NoticeVariant } from "@/contracts/shared";
 import { getCategoryLabel } from "@/lib/helpers/category";
 import NotFoundView from "@/components/NotFoundView";
 import JsonLd from "@/components/JsonLd";
@@ -138,6 +140,11 @@ export default async function ProductPage({
                   ? t("unavailable")
                   : t("outOfStock")}
             </p>
+            {/* Tylko przy pracy, którą da się kupić — przy sprzedanej termin
+                realizacji nic nie znaczy. */}
+            {product.inStock && product.hasPrice && (
+              <OrderPauseNotice variant={NoticeVariant.Inline} />
+            )}
             <AddToCartButton
               id={product.id}
               slug={product.slug}
