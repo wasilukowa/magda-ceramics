@@ -48,6 +48,19 @@ export enum ButtonSize {
   Block = "block",
 }
 
+// Bordowa informacja o przerwie w realizacji zamówień (OrderPauseNotice):
+// Bar — belka na samej górze strony, w nagłówku; Inline — ramka nad
+// przyciskiem zamawiania.
+export enum NoticeVariant {
+  Bar = "bar",
+  Inline = "inline",
+}
+
+export type OrderPauseNoticeProps = {
+  variant: NoticeVariant;
+  className?: string;
+};
+
 // Slider zdjęć (strona główna, „Moja ceramika"). Opisy zdjęć składa strona,
 // bo każda mówi o nich co innego. `sizes` jak w next/image — slider wypełnia
 // ramkę rodzica, więc tylko strona wie, jak szeroka ona jest.

@@ -296,6 +296,7 @@ export default function CheckoutContent({
             primaryLabel={primaryLabel}
             accent={placesOrder}
             wide={placesOrder}
+            orderPauseNotice={onShipping && !placement}
             loading={loading}
             error={error}
             hint={hint}

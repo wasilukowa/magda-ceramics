@@ -142,6 +142,9 @@
     "outOfStock": "Sold",
     "reserved": "Unavailable"
   },
+  "orderPause": {
+    "notice": "Orders will be fulfilled from 27 November 2026"
+  },
   "contact": {
     "title": "Contact",
     "name": "Name",

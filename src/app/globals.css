@@ -87,6 +87,15 @@
   --color-warning: #8a6425;
   --color-info: #4a6b82;
 
+  /* Bordo — informacja o przerwie w realizacji zamówień (OrderPauseNotice,
+     2026-11-20). Belka: jasny napis na bordowym tle, 9:1. Ramka nad
+     przyciskiem: bordowy napis na tle strony, też 9:1. W trybie ciemnym belka
+     zostaje bordowa, a napis w ramce jaśnieje do różanego (7,8:1), bo ciemne
+     bordo na ciemnym tle byłoby nieczytelne. */
+  --color-notice: #7b2a35;
+  --color-notice-foreground: #faf9f7;
+  --color-notice-text: #7b2a35;
+
   /* Navbar / Footer */
   --color-navbar: #faf9f7;
   --color-navbar-border: #e5e2dc;
@@ -120,6 +129,8 @@
     --color-success: #94c09a;
     --color-warning: #d9b46c;
     --color-info: #96b8d1;
+    --color-notice-foreground: #f3ece4;
+    --color-notice-text: #e29aa4;
     --color-navbar: #1b1916;
     --color-navbar-border: #38332d;
     --color-navbar-hover: #28251f;
@@ -143,6 +154,8 @@
   --color-success: #94c09a;
   --color-warning: #d9b46c;
   --color-info: #96b8d1;
+  --color-notice-foreground: #f3ece4;
+  --color-notice-text: #e29aa4;
   --color-navbar: #1b1916;
   --color-navbar-border: #38332d;
   --color-navbar-hover: #28251f;
