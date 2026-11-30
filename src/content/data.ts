@@ -142,9 +142,9 @@ export const SITE_URL = "https://www.magdaceramics.com";
 // każdej strony, ramka nad „Dodaj do koszyka" i nad „Zamawiam" w kasie
 // (Magda wyjeżdża, decyzja Natalii 2026-11-20). Sklep normalnie przyjmuje
 // zamówienia, informacja tylko uprzedza o terminie.
-// ‼️ NIE ZNIKNIE SAMA: po powrocie Magdy wpisać tu `false` i wdrożyć.
-// Treść (z datą) stoi w messages/*.json pod „orderPause".
-export const ORDER_PAUSE_NOTICE = true;
+// Wyłączone 2026-11-30 (Magda wróciła). Żeby włączyć ponownie: zmienić datę
+// w messages/*.json pod „orderPause" i wpisać tu `true`.
+export const ORDER_PAUSE_NOTICE = false;
 
 // Strony, które mają trafić do mapy strony. Świadomie NIE MA tu kasy, konta,
 // logowania ani ulubionych — to strony do używania,
