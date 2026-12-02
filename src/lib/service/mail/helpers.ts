@@ -406,8 +406,7 @@ export const buildCustomerOrderMail = async ({
     kind === CustomerMailKind.Confirmed ||
     kind === CustomerMailKind.OnHold ||
     isPlaced;
-  const showDelivery = showSummary || kind === CustomerMailKind.Shipped;
-  const showAccount = order.hasAccount && (showSummary || kind === CustomerMailKind.Shipped);
+  const showAccount = order.hasAccount && showSummary;
 
   const shippingLabel =
     delivery.kind === DeliveryKind.Locker ? t("shippingLocker") : t("shippingCourier");
@@ -443,7 +442,7 @@ export const buildCustomerOrderMail = async ({
           `${t("total")}: ${money(amounts.total)}`,
         ]
       : []),
-    ...(showDelivery
+    ...(showSummary
       ? ["", deliveryTitle, ...(lockerLine ? [lockerLine] : []), ...delivery.lines]
       : []),
     ...(showSummary && order.note ? ["", `${t("yourNote")}: ${order.note}`] : []),
@@ -480,7 +479,7 @@ export const buildCustomerOrderMail = async ({
     </table>`
     : "";
 
-  const deliveryHtml = showDelivery
+  const deliveryHtml = showSummary
     ? `
     <p style="margin:0 0 8px;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;${MUTED}">${escapeHtml(deliveryTitle)}</p>
     ${lockerLine ? lockerCodeHtml(lockerLine) : ""}

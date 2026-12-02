@@ -694,17 +694,12 @@
     "confirmed": {
       "subject": "Płatność za zamówienie #{number} przyjęta",
       "heading": "Płatność przyjęta",
-      "intro": "Płatność doszła, a Twoje zamówienie #{number} jest już u mnie. Teraz starannie je zapakuję — dam Ci znać mailem, gdy paczka wyruszy."
+      "intro": "Płatność doszła, a Twoje zamówienie #{number} jest już u mnie. Teraz starannie je zapakuję i wyślę — o tym, gdzie jest paczka, poinformuje Cię przewoźnik."
     },
     "on-hold": {
       "subject": "Zamówienie #{number} czeka na potwierdzenie płatności",
       "heading": "Mam Twoje zamówienie",
       "intro": "Twoje zamówienie #{number} jest już u mnie, a bank jeszcze potwierdza płatność. Gdy pieniądze dojdą, dostaniesz potwierdzenie i zabiorę się za pakowanie."
-    },
-    "shipped": {
-      "subject": "Zamówienie #{number} jest w drodze",
-      "heading": "Paczka jest w drodze",
-      "intro": "Twoje zamówienie #{number} właśnie wyruszyło do Ciebie."
     },
     "note": {
       "subject": "Wiadomość do zamówienia #{number}",

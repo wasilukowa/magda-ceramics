@@ -8,9 +8,9 @@ const TOPIC_CUSTOMER_NOTE = "action.woocommerce_new_customer_note";
 const TOPIC_ORDER_CANCELLED = "action.woocommerce_order_status_cancelled";
 
 // Webhook WooCommerce — zmiany, które Magda robi w panelu WordPressa:
-// „Zrealizowane" (paczka wysłana), notatka dla klienta, zwrot, anulowanie. Na każdą z nich
-// klient dostaje mail od sklepu, w swoim języku i walucie (patrz
-// CustomerMailService).
+// notatka dla klienta, zwrot, anulowanie. Na każdą z nich klient dostaje mail
+// od sklepu, w swoim języku i walucie (patrz CustomerMailService).
+// „Zrealizowane" maila nie wysyła (od 2026-12-02).
 //
 // Adres jest publiczny, więc liczy się wyłącznie żądanie z poprawnym podpisem.
 // Odpowiadamy 200 także wtedy, gdy coś po naszej stronie się nie uda:
