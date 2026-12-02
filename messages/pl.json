@@ -139,10 +139,15 @@
     "added": "Dodano ✓",
     "unavailable": "Cena niedostępna",
     "outOfStock": "Sprzedane",
-    "reserved": "Niedostępne"
+    "reserved": "Niedostępne",
+    "salesClosed": "Sprzedaż wstrzymana"
   },
   "orderPause": {
     "notice": "Zamówienia będą realizowane od 27 listopada 2026"
+  },
+  "salesClosed": {
+    "notice": "Sprzedaż wstrzymana do 1 stycznia 2027",
+    "browse": "Prace można dalej oglądać i dodawać do ulubionych."
   },
   "contact": {
     "title": "Kontakt",
@@ -222,6 +227,7 @@
     "processing": "Przetwarzanie...",
     "stripeNote": "Płatność obsługiwana przez Stripe — bezpieczne połączenie SSL",
     "shopUnavailable": "Sklep chwilowo nie odpowiada. Spróbuj ponownie za chwilę.",
+    "salesClosed": "Sprzedaż jest chwilowo wstrzymana — zamówienia nie da się teraz złożyć.",
     "soldOutTitle": "Ktoś był szybszy",
     "soldOutIntro": "Tych prac nie da się już zamówić:",
     "soldOutReasonSold": "sprzedane",

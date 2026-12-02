@@ -8,7 +8,9 @@ import { useAuth } from "@/lib/store/providers/AuthProvider";
 import CheckoutContent from "./CheckoutContent";
 import CheckoutAuthGate from "@/components/checkout/CheckoutAuthGate";
 import CheckoutUnavailable from "@/components/checkout/CheckoutUnavailable";
+import CheckoutClosed from "@/components/checkout/CheckoutClosed";
 import OrderSummary from "@/components/checkout/OrderSummary";
+import { SALES_CLOSED } from "@/content/data";
 import { Link, useRouter } from "@/i18n/navigation";
 import { Address } from "@/contracts/server/cart";
 import { SavedDelivery } from "@/contracts/server/auth";
@@ -235,6 +237,10 @@ function Checkout() {
 // Kasa zna sesję (zalogowany pomija bramkę gość/logowanie), a sesja przychodzi
 // obietnicą — stąd granica <Suspense>. Do prerenderu idzie sama rama strony.
 export default function CheckoutPage() {
+  // Przy wstrzymanej sprzedaży kasa nie rysuje formularza wcale — i tak nie
+  // dałoby się złożyć zamówienia (serwer odmawia, CheckoutService.placeOrder).
+  if (SALES_CLOSED) return <CheckoutClosed />;
+
   return (
     <Suspense fallback={null}>
       <Checkout />

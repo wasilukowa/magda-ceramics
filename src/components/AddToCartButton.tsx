@@ -3,8 +3,12 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useCart } from "@/hooks/useCart";
+import { SALES_CLOSED } from "@/content/data";
 import { AddToCartButtonProps, ButtonSize } from "@/contracts/shared";
 import { ButtonArrow, buttonClass } from "@/components/ui/button";
+
+const DISABLED_CLASS =
+  "w-full border border-[var(--color-control-border)] text-xs tracking-widest uppercase py-4 text-[var(--muted)] cursor-not-allowed";
 
 export default function AddToCartButton({
   id, slug, name, price, image, inStock, hasPrice, reserved = false,
@@ -24,10 +28,7 @@ export default function AddToCartButton({
 
   if (!hasPrice) {
     return (
-      <button
-        disabled
-        className="w-full border border-[var(--color-control-border)] text-xs tracking-widest uppercase py-4 text-[var(--muted)] cursor-not-allowed"
-      >
+      <button disabled className={DISABLED_CLASS}>
         {t("unavailable")}
       </button>
     );
@@ -35,11 +36,18 @@ export default function AddToCartButton({
 
   if (!inStock) {
     return (
-      <button
-        disabled
-        className="w-full border border-[var(--color-control-border)] text-xs tracking-widest uppercase py-4 text-[var(--muted)] cursor-not-allowed"
-      >
+      <button disabled className={DISABLED_CLASS}>
         {reserved ? t("reserved") : t("outOfStock")}
+      </button>
+    );
+  }
+
+  // Sprzedana praca dalej mówi „Sprzedane" — wstrzymanie dotyczy tylko tych,
+  // które dałoby się kupić.
+  if (SALES_CLOSED) {
+    return (
+      <button disabled className={DISABLED_CLASS}>
+        {t("salesClosed")}
       </button>
     );
   }

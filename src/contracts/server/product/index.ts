@@ -120,9 +120,11 @@ export enum ProductSort {
 }
 
 // Dostępność w słowniku schema.org. Praca jest jedna, więc sprzedana to
-// „wyprzedana", a nie „chwilowo brak".
+// „wyprzedana", a nie „chwilowo brak". „Chwilowo brak" to praca, której
+// przy wstrzymanej sprzedaży (SALES_CLOSED) nie da się kupić, choć czeka.
 export enum SchemaAvailability {
   InStock = "https://schema.org/InStock",
+  OutOfStock = "https://schema.org/OutOfStock",
   SoldOut = "https://schema.org/SoldOut",
 }
 

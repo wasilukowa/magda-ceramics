@@ -10,7 +10,9 @@ import { getCartTotal, formatPrice } from "@/lib/helpers/currency";
 import { cn } from "@/lib/utils";
 import Price from "@/components/Price";
 import { ButtonArrow, buttonClass } from "@/components/ui/button";
-import { ButtonSize } from "@/contracts/shared";
+import SalesClosedNotice from "@/components/SalesClosedNotice";
+import { SALES_CLOSED } from "@/content/data";
+import { ButtonSize, NoticeVariant } from "@/contracts/shared";
 
 export default function CartDrawer() {
   const { items, removeItem, isOpen, closeCart, soldOutIds, reservedIds } = useCart();
@@ -131,7 +133,11 @@ export default function CartDrawer() {
               </span>
             </div>
             <p className="text-xs text-[var(--muted)]">{t("shipping")}</p>
-            {hasSoldOut ? (
+            {SALES_CLOSED ? (
+              // Koszyk zostaje (prace czekają do otwarcia), tylko do kasy
+              // nie ma przejścia.
+              <SalesClosedNotice variant={NoticeVariant.Inline} />
+            ) : hasSoldOut ? (
               // Kasa i tak odmówi koszyka ze sprzedaną pracą, więc lepiej
               // powiedzieć to tutaj niż wpuścić klienta w formularz adresu.
               <p className="text-xs text-[var(--color-error)]">

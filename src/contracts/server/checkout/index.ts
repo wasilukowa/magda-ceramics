@@ -43,6 +43,9 @@ export enum CheckoutError {
   // Złożonego zamówienia nie da się już poprawić: opłacone, płatność w toku,
   // anulowane albo klucz się nie zgadza.
   OrderNotEditable = "order-not-editable",
+  // Sprzedaż wstrzymana (SALES_CLOSED w content/data.ts) — nowych zamówień
+  // sklep nie przyjmuje.
+  SalesClosed = "sales-closed",
 }
 
 export type CheckoutFailure = {

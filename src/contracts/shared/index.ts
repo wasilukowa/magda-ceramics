@@ -48,15 +48,15 @@ export enum ButtonSize {
   Block = "block",
 }
 
-// Bordowa informacja o przerwie w realizacji zamówień (OrderPauseNotice):
+// Bordowa informacja sklepu (OrderPauseNotice, SalesClosedNotice):
 // Bar — belka na samej górze strony, w nagłówku; Inline — ramka nad
-// przyciskiem zamawiania.
+// przyciskiem albo zamiast niego.
 export enum NoticeVariant {
   Bar = "bar",
   Inline = "inline",
 }
 
-export type OrderPauseNoticeProps = {
+export type NoticeProps = {
   variant: NoticeVariant;
   className?: string;
 };

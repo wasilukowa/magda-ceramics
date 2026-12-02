@@ -146,6 +146,18 @@ export const SITE_URL = "https://www.magdaceramics.com";
 // w messages/*.json pod „orderPause" i wpisać tu `true`.
 export const ORDER_PAUSE_NOTICE = false;
 
+// Sprzedaż wstrzymana (decyzja Natalii 2026-12-02: Magda doszła do limitu
+// działalności nierejestrowanej na ten kwartał). W odróżnieniu od
+// ORDER_PAUSE_NOTICE to nie tylko informacja — kupić nie da się wcale:
+// bordowa belka z datą na każdej stronie, „Sprzedaż wstrzymana" zamiast
+// „Dodaj do koszyka", koszyk bez przejścia do kasy, kasa bez formularza,
+// a serwer odmawia złożenia zamówienia (CheckoutService.placeOrder). Prace,
+// ceny i ulubione zostają, sklep działa jak galeria; Google dostaje „brak
+// w magazynie" zamiast „dostępne".
+// Żeby otworzyć sklep: wpisać tu `false` i wdrożyć. Data na belce jest
+// w messages/*.json pod „salesClosed".
+export const SALES_CLOSED = true;
+
 // Strony, które mają trafić do mapy strony. Świadomie NIE MA tu kasy, konta,
 // logowania ani ulubionych — to strony do używania,
 // nie do znajdowania w wyszukiwarce. Trasy z segmentem dynamicznym (produkty,

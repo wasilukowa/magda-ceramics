@@ -140,10 +140,15 @@
     "added": "Added ✓",
     "unavailable": "Price unavailable",
     "outOfStock": "Sold",
-    "reserved": "Unavailable"
+    "reserved": "Unavailable",
+    "salesClosed": "Sales paused"
   },
   "orderPause": {
     "notice": "Orders will be fulfilled from 27 November 2026"
+  },
+  "salesClosed": {
+    "notice": "Sales paused until 1 January 2027",
+    "browse": "You can still browse the pieces and add them to your wishlist."
   },
   "contact": {
     "title": "Contact",
@@ -223,6 +228,7 @@
     "processing": "Processing...",
     "stripeNote": "Payment powered by Stripe — secure SSL connection",
     "shopUnavailable": "The shop is not responding right now. Please try again in a moment.",
+    "salesClosed": "Sales are paused for now — an order cannot be placed at the moment.",
     "soldOutTitle": "Someone was faster",
     "soldOutIntro": "These pieces can no longer be ordered:",
     "soldOutReasonSold": "sold",
