@@ -667,17 +667,12 @@
     "confirmed": {
       "subject": "Payment received for order #{number}",
       "heading": "Payment received",
-      "intro": "Your payment has arrived and order #{number} is with me. I'll pack it carefully now and email you when the parcel is on its way."
+      "intro": "Your payment has arrived and order #{number} is with me. I'll pack it carefully now and send it off — the carrier will keep you posted on where your parcel is."
     },
     "on-hold": {
       "subject": "Order #{number} is waiting for payment confirmation",
       "heading": "I have your order",
       "intro": "Order #{number} is with me and your bank is still confirming the payment. Once the money arrives, you'll get a confirmation and I'll start packing."
-    },
-    "shipped": {
-      "subject": "Order #{number} is on its way",
-      "heading": "Your parcel is on its way",
-      "intro": "Order #{number} has just been sent to you."
     },
     "note": {
       "subject": "A message about order #{number}",

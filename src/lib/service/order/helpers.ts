@@ -87,7 +87,6 @@ export const ORDER_META = {
   mailCancelled: "_mc_mail_cancelled",
   mailConfirmation: "_mc_mail_confirmation",
   mailOnHold: "_mc_mail_on_hold",
-  mailShipped: "_mc_mail_shipped",
   // Numery zwrotów, o których klient już wie, po przecinku.
   mailRefunds: "_mc_mail_refunds",
   // Mail „nowe zamówienie" do pracowni.
@@ -493,7 +492,6 @@ export const prepareCustomerOrderMail = (raw: RawOrder): CustomerOrderMail | nul
       confirmation: Boolean(getMetaValue(raw, ORDER_META.mailConfirmation)),
       onHold: Boolean(getMetaValue(raw, ORDER_META.mailOnHold)),
       cancelled: Boolean(getMetaValue(raw, ORDER_META.mailCancelled)),
-      shipped: Boolean(getMetaValue(raw, ORDER_META.mailShipped)),
       refundIds: parseIdList(getMetaValue(raw, ORDER_META.mailRefunds)),
     },
     refunds: (raw.refunds ?? []).map((refund) => ({

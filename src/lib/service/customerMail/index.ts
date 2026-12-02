@@ -5,7 +5,6 @@ import {
   CustomerMailInput,
   CustomerMailKind,
   CustomerOrderMail,
-  OrderStatus,
   RawOrder,
 } from "@/contracts/server/order";
 import { mailService } from "@/lib/service/mail";
@@ -153,13 +152,10 @@ class CustomerMailService {
     const order = prepareCustomerOrderMail(raw);
     if (!order) return;
 
-    // „Zrealizowane" w panelu = paczka wysłana.
-    if (raw.status === OrderStatus.Completed && !order.sent.shipped) {
-      await this.deliver(
-        { kind: CustomerMailKind.Shipped, order },
-        { key: ORDER_META.mailShipped, value: this.now() }
-      );
-    }
+    // „Zrealizowane" w panelu NIE wysyła maila (decyzja Natalii 2026-12-02):
+    // o paczce w drodze klienta zawiadamia przewoźnik, a Magda potrafi
+    // kliknąć „Zrealizowane" długo po nadaniu — „właśnie wyruszyło” przyszłoby
+    // wtedy po odbiorze paczki.
 
     // Zwroty, o których klient jeszcze nie wie. Lista numerów rośnie po
     // każdym wysłanym mailu — zapisujemy ją w całości.

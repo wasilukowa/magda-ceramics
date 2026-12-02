@@ -306,8 +306,6 @@ export enum CustomerMailKind {
   Confirmed = "confirmed",
   // Metoda odroczona — bank jeszcze potwierdza.
   OnHold = "on-hold",
-  // Magda oznaczyła zamówienie jako zrealizowane.
-  Shipped = "shipped",
   // Magda dodała notatkę „dla klienta".
   Note = "note",
   Refunded = "refunded",
@@ -356,7 +354,6 @@ export type CustomerOrderMail = {
     confirmation: boolean;
     onHold: boolean;
     cancelled: boolean;
-    shipped: boolean;
     refundIds: number[];
   };
   // Zwroty zapisane w WooCommerce: numer i kwota w złotych.
