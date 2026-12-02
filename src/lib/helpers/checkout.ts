@@ -63,6 +63,7 @@ export const sendCheckoutOrder = async (
 export const getCheckoutErrorKey = (error: unknown): string => {
   if (error === CheckoutError.CatalogUnavailable) return "shopUnavailable";
   if (error === CheckoutError.OrderNotEditable) return "orderNotEditable";
+  if (error === CheckoutError.SalesClosed) return "salesClosed";
   return "connectionError";
 };
 

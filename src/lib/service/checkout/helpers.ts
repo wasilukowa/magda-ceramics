@@ -170,6 +170,7 @@ const STATUS_BY_ERROR: Record<CheckoutError, number> = {
   [CheckoutError.OrderFailed]: 500,
   [CheckoutError.TooManyAttempts]: 429,
   [CheckoutError.OrderNotEditable]: 409,
+  [CheckoutError.SalesClosed]: 403,
 };
 
 // Jedna odmowa dla wszystkich tras kasy: kod błędu (nie zdanie — tłumaczy je

@@ -6,7 +6,7 @@ import {
   SchemaAvailability,
   ShippingDetailsJsonLd,
 } from "@/contracts/server/product";
-import { CHECKOUT_COUNTRIES, RETURN_WINDOW_DAYS } from "@/content/data";
+import { CHECKOUT_COUNTRIES, RETURN_WINDOW_DAYS, SALES_CLOSED } from "@/content/data";
 import { getUnitPrice } from "@/lib/helpers/currency";
 import { SITE_NAME } from "@/lib/helpers/metadata";
 import { getLowestShippingCost } from "@/lib/helpers/shipping";
@@ -15,6 +15,13 @@ import { getLowestShippingCost } from "@/lib/helpers/shipping";
 // Północna, „XI”) pomijamy: dla Google'a są częścią Wielkiej Brytanii i jej
 // ceny wysyłki — nie niższej, więc niczego nie obiecujemy za tanio.
 const GOOGLE_COUNTRIES = CHECKOUT_COUNTRIES.filter(({ region }) => !region);
+
+// Przy wstrzymanej sprzedaży Google nie może obiecywać „dostępne", skoro
+// kupić się nie da — czekająca praca to wtedy „chwilowo brak".
+const getAvailability = (product: ProductProps): SchemaAvailability => {
+  if (!product.inStock) return SchemaAvailability.SoldOut;
+  return SALES_CLOSED ? SchemaAvailability.OutOfStock : SchemaAvailability.InStock;
+};
 
 // Wysyłka dla Google: najtańsza dostawa do każdego kraju z kasy, w walucie
 // ceny, z krajami zebranymi po stawce (np. 50 zł — paczkomaty InPost
@@ -89,9 +96,7 @@ export const buildProductJsonLd = ({
       url,
       price: getUnitPrice(product, currency),
       priceCurrency: currency.toUpperCase(),
-      availability: product.inStock
-        ? SchemaAvailability.InStock
-        : SchemaAvailability.SoldOut,
+      availability: getAvailability(product),
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@type": "Organization", name: SITE_NAME },
       shippingDetails: buildShippingDetails(currency),

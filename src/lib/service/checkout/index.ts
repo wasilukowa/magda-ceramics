@@ -38,6 +38,7 @@ import { translationService } from "@/lib/service/translation";
 import { paymentService } from "@/lib/service/payment";
 import { UNKNOWN_PAYMENT_METHOD_LABEL } from "@/lib/service/payment/helpers";
 import { customerMailService } from "@/lib/service/customerMail";
+import { SALES_CLOSED } from "@/content/data";
 import { studioMailService } from "@/lib/service/studioMail";
 import { LOCKER_META_KEY, ORDER_META } from "@/lib/service/order/helpers";
 import { getDeliveryFields, getUnavailableItems } from "./helpers";
@@ -198,6 +199,12 @@ class CheckoutService {
   // To samo „Złóż zamówienie" drugi raz (ponowione żądanie po zerwanym
   // połączeniu) nie zakłada drugiego zamówienia — patrz checkoutId.
   async placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResult> {
+    // Sprzedaż wstrzymana: kasa w przeglądarce i tak nie pokazuje formularza,
+    // ale karta otwarta sprzed wdrożenia mogłaby jeszcze wysłać zamówienie.
+    if (SALES_CLOSED) {
+      return { ok: false, error: CheckoutError.SalesClosed, unavailable: [] };
+    }
+
     const existing = await orderService.findPlacedByCheckout(
       input.billing.email,
       input.checkoutId
